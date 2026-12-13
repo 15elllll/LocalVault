@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Локальное хранилище паролей</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ЛОКАЛЬНОЕ ПРИЛОЖЕНИЕ</p>
+        <h1>Хранилище паролей</h1>
+      </div>
+      <span id="status" class="status" role="status">Проверка…</span>
+    </header>
+
+    <section id="authView" class="panel auth-panel" hidden>
+      <div class="section-heading">
+        <h2 id="authTitle">Вход</h2>
+        <p id="authHint" class="muted"></p>
+      </div>
+      <form id="authForm" class="form-stack">
+        <label for="masterPassword">Мастер-пароль</label>
+        <input id="masterPassword" type="password" minlength="12"
+               maxlength="1024" autocomplete="current-password" required>
+        <div id="repeatWrap" hidden>
+          <label for="repeatPassword">Повторите мастер-пароль</label>
+          <input id="repeatPassword" type="password" maxlength="1024"
+                 autocomplete="new-password">
+        </div>
+        <button id="authSubmit" class="button primary" type="submit">Продолжить</button>
+        <p id="authError" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="appView" hidden>
+      <div class="panel toolbar">
+        <div>
+          <h2 id="viewTitle">Ваши записи</h2>
+          <p class="muted">Данные хранятся в локальном зашифрованном файле.</p>
+        </div>
+        <div class="button-row">
+          <button id="addButton" class="button primary" type="button">Новая запись</button>
+          <button id="exportButton" class="button" type="button">Экспорт JSON</button>
+          <button id="lockButton" class="button warning" type="button">Заблокировать</button>
+        </div>
+      </div>
+
+      <section class="panel controls" aria-label="Поиск и обработка записей">
+        <label for="search">Точный поиск по названию ресурса</label>
+        <input id="search" type="search" autocomplete="off"
+               placeholder="Введите полное название ресурса">
+        <div class="control-grid">
+          <label>Категория
+            <select id="categoryFilter"><option value="">Все категории</option></select>
+          </label>
+          <label>Сортировать по
+            <select id="sortField">
+              <option value="entryName">Ресурс</option>
+              <option value="login">Логин</option>
+              <option value="category">Категория</option>
+            </select>
+          </label>
+          <label>Направление
+            <select id="sortDirection">
+              <option value="asc">По возрастанию</option>
+              <option value="desc">По убыванию</option>
+            </select>
+          </label>
+          <label>Категория для selected.dat
+            <select id="selectedCategory"><option value="">Выберите категорию</option></select>
+          </label>
+        </div>
+        <div class="button-row secondary-actions">
+          <button id="createSelectedButton" class="button" type="button">Сформировать selected.dat</button>
+          <button id="openSelectedButton" class="button" type="button">Открыть selected.dat</button>
+          <button id="backButton" class="button" type="button" hidden>Вернуться к хранилищу</button>
+        </div>
+        <p id="selectedMessage" class="muted" role="status"></p>
+      </section>
+
+      <div id="entries" class="entry-grid" aria-live="polite"></div>
+      <p id="appError" class="error" role="alert"></p>
+    </section>
+
+    <dialog id="entryDialog" class="dialog">
+      <form id="entryForm" class="form-stack">
+        <div class="section-heading">
+          <h2 id="entryTitle">Новая запись</h2>
+          <p class="muted">Запись сохраняется в зашифрованном хранилище.</p>
+        </div>
+        <label for="entryName">Название ресурса</label>
+        <input id="entryName" maxlength="200" required>
+        <label for="site">Сайт</label>
+        <input id="site" type="url" maxlength="2000" placeholder="https://example.test">
+        <label for="login">Логин</label>
+        <input id="login" maxlength="1000" autocomplete="off" required>
+        <label for="password">Пароль</label>
+        <input id="password" type="password" maxlength="4096" required>
+        <label for="entryCategory">Категория</label>
+        <input id="entryCategory" maxlength="200" placeholder="Например, Учёба" required>
+        <label for="note">Примечание (необязательно)</label>
+        <textarea id="note" maxlength="4000" rows="3"></textarea>
+
+        <details class="generator">
+          <summary>Сгенерировать пароль</summary>
+          <label for="genLength">Длина (12–64 символа)</label>
+          <input id="genLength" type="number" min="12" max="64" value="20">
+          <div class="check-grid">
+            <label><input id="genLower" type="checkbox" checked> Строчные латинские</label>
+            <label><input id="genUpper" type="checkbox" checked> Прописные латинские</label>
+            <label><input id="genNumbers" type="checkbox" checked> Цифры</label>
+            <label><input id="genSymbols" type="checkbox" checked> Спецсимволы</label>
+          </div>
+          <button id="generateButton" class="button" type="button">Создать пароль</button>
+          <p class="muted small">Пароль попадёт в запись только после нажатия «Сохранить».</p>
+        </details>
+
+        <p id="formError" class="error" role="alert"></p>
+        <div class="button-row dialog-actions">
+          <button id="cancelButton" class="button" type="button">Отмена</button>
+          <button class="button primary" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="footer">
+      <p>Экспорт JSON содержит открытые логины и пароли. Подтверждайте его только при необходимости.</p>
+    </footer>
+  </main>
+</body>
+</html>

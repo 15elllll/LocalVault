@@ -1,0 +1,3 @@
+/home/moroz/Рабочий стол/КР/build/CMakeFiles/local_vault.dir
+/home/moroz/Рабочий стол/КР/build/CMakeFiles/edit_cache.dir
+/home/moroz/Рабочий стол/КР/build/CMakeFiles/rebuild_cache.dir

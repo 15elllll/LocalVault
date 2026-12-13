@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/local_vault.dir/src/main.cpp.o CMakeFiles/local_vault.dir/src/crypto.cpp.o CMakeFiles/local_vault.dir/src/vault.cpp.o -o local_vault  /usr/lib/x86_64-linux-gnu/libcrypto.so /usr/lib/x86_64-linux-gnu/libcpp-httplib.so 

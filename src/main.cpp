@@ -1,10 +1,8 @@
 #include "vault.h"
 #include "crypto.h"
-
 #include <httplib.h>
 #include <nlohmann/json.hpp>
 #include <openssl/crypto.h>
-
 #include <algorithm>
 #include <charconv>
 #include <cstdint>

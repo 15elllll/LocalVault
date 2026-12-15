@@ -1,9 +1,7 @@
 #include "vault.h"
 #include "crypto.h"
-
 #include <nlohmann/json.hpp>
 #include <openssl/crypto.h>
-
 #include <algorithm>
 #include <cerrno>
 #include <cstddef>
